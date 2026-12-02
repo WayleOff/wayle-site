@@ -61,8 +61,11 @@
     var self=function(it){var q=pth(it.href);return q&&!q.h&&q.p===cur};
     var n=document.querySelector("header nav");
     if(n&&Array.isArray(m.header)){
+      var sub=n.querySelector(".has-sub");/* sous-menu des offres : on le garde, à la place du lien vers /offre */
       while(n.firstChild)n.removeChild(n.firstChild);
-      m.header.filter(ok).slice(0,12).forEach(function(it){var a=mkLink(it);if(self(it))a.setAttribute("aria-current","page");n.appendChild(a)});
+      m.header.filter(ok).slice(0,12).forEach(function(it){var a=mkLink(it);if(self(it))a.setAttribute("aria-current","page");
+        var q=sub&&pth(it.href);if(q&&!q.h&&q.p==="/offre"){sub.replaceChild(a,sub.firstElementChild);n.appendChild(sub);sub=null;return}
+        n.appendChild(a)});
       if(m.cta&&ok(m.cta))n.appendChild(mkLink(m.cta,"cta"));
     }
     var LEGAL=/^(\.\/|\/)?(mentions-legales|confidentialite|cookies|cgu|cgv)(\.html)?\/?$/;/* ces liens sont fixes, dans footer .legal-links */
@@ -130,4 +133,22 @@
     var a=document.createElement("a");a.id="wadm-edit";var bm=/^\/blog\/([a-z0-9-]+)$/.exec(path);a.href=bm?"/admin#blog/"+bm[1]:"/admin#modifier/"+encodeURIComponent(path)+"/retour";a.textContent=bm?"✎ Modifier cet article":"✎ Modifier cette page";
     document.body.appendChild(a);
   }
+})();
+/* sous-menu « Offres » : bouton, Échap, clic ailleurs */
+;(function(){
+  var SEL=".has-sub";
+  function set(w,open){w.classList.toggle("open",open);var b=w.querySelector(".sub-t");if(b)b.setAttribute("aria-expanded",open?"true":"false")}
+  document.addEventListener("click",function(e){
+    var t=e.target,b=t.closest&&t.closest(".sub-t"),w=t.closest&&t.closest(SEL);
+    if(b){w.classList.remove("esc");set(w,!w.classList.contains("open"));return}
+    if(w&&t.closest(".mega a")){set(w,false);w.classList.add("esc");return}
+    if(!w)[].forEach.call(document.querySelectorAll(SEL+".open"),function(x){set(x,false)})
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;var w=document.querySelector(SEL);if(!w)return;
+    var inside=w.contains(document.activeElement);set(w,false);w.classList.add("esc");
+    if(inside){var b=w.querySelector(".sub-t");if(b)b.focus()}
+  });
+  function release(e){var w=document.querySelector(SEL+".esc");if(w&&!w.contains(e.target))w.classList.remove("esc")}
+  document.addEventListener("mouseover",release);document.addEventListener("focusin",release);
 })();
