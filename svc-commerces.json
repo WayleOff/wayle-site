@@ -23,17 +23,17 @@
      "kind": "",
      "id": "",
      "title": "Découverte",
-     "text": "Un premier tournage pour faire connaissance.",
+     "text": "Nous venons chez vous filmer ce qui compte pour votre commerce : vos nouveautés, vos produits, votre équipe, l’ambiance de votre restaurant ou de votre boutique, et tout ce que vous souhaitez mettre en avant.",
      "img": "",
      "media": "",
      "pos": "",
      "w": "",
      "h": "",
-     "from": "dès",
-     "price": "95 €",
+     "from": "",
+     "price": "89 €",
      "unit": "TTC",
-     "lines": "Tournage : 1 h 30\nVidéo montée : 15 secondes",
-     "after": "",
+     "lines": "Tournage : 1 h à 1 h 30 sur place\nVidéo montée : 15 à 20 secondes\nLivraison : sous 24 h (48 h maximum)",
+     "after": "Nous revenons le lendemain vous présenter la vidéo. Elle vous plaît ? Vous la gardez pour 89 € TTC. Sinon, aucun souci : avec votre accord, elle rejoint notre portfolio.",
      "v": "",
      "vp": "",
      "vt": "",
@@ -142,7 +142,8 @@
      "vs": "",
      "play": "",
      "photos": [],
-     "photosCap": ""
+     "photosCap": "",
+     "featured": false
     },
     {
      "kind": "",
@@ -165,7 +166,9 @@
      "vs": "",
      "play": "",
      "photos": [],
-     "photosCap": ""
+     "photosCap": "",
+     "featured": true,
+     "badge": "Recommandée"
     },
     {
      "kind": "",
@@ -188,7 +191,8 @@
      "vs": "",
      "play": "",
      "photos": [],
-     "photosCap": ""
+     "photosCap": "",
+     "featured": false
     }
    ],
    "perks": "**Offre Découverte déduite** de votre premier mois si vous passez à l’abonnement.\n**Première vidéo validée** avant toute publication.\n**−10 %** en vous engageant 6 mois.",
