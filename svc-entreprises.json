@@ -21,7 +21,7 @@
    "items": [
     {
      "kind": "",
-     "id": "",
+     "id": "business",
      "title": "Business",
      "text": "Pour présenter votre activité ou un produit.",
      "img": "",
@@ -44,7 +44,7 @@
     },
     {
      "kind": "",
-     "id": "",
+     "id": "business-plus",
      "title": "Business +",
      "text": "Une version plus complète, pour aller plus loin.",
      "img": "",
@@ -67,7 +67,7 @@
     },
     {
      "kind": "",
-     "id": "",
+     "id": "business-360",
      "title": "Business 360",
      "text": "La formule premium : une communication vidéo complète autour de votre activité.",
      "img": "",
@@ -96,7 +96,8 @@
      "b1l": "Composer ma formule",
      "b1u": "#configurateur",
      "b2l": "Parler de mon projet",
-     "b2u": "./#contact"
+     "b2u": "./#contact",
+     "id": "sur-mesure"
     }
    ],
    "perks": "",

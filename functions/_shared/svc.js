@@ -40,7 +40,7 @@ function photos(x, n, ctx, base) {
 function article(x, ctx, n, feat) {
   const B = "items." + n;
   if (x.kind === "custom") {
-    return `<article class="custom"><div><h3${lf(ctx, B + ".title")}>${t(x.title)}</h3>${x.text ? `<p${lf(ctx, B + ".text")}>${rich(x.text)}</p>` : ""}</div><div class="custom-cta">${x.price ? `<div class="price">${t(x.price)}</div>` : ""}${btn(x.b1l, x.b1u)}${btn(x.b2l, x.b2u, true)}</div></article>`;
+    return `<article class="custom"${slug(x.id) ? ` id="${slug(x.id)}"` : ""}><div><h3${lf(ctx, B + ".title")}>${t(x.title)}</h3>${x.text ? `<p${lf(ctx, B + ".text")}>${rich(x.text)}</p>` : ""}</div><div class="custom-cta">${x.price ? `<div class="price">${t(x.price)}</div>` : ""}${btn(x.b1l, x.b1u)}${btn(x.b2l, x.b2u, true)}</div></article>`;
   }
   const v = vid(x.v), src = imgSrc(x), p = pos(x.pos), ph = photos(x, ctx.vph, ctx, B);
   if (ph) ctx.vph++;

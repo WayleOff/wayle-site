@@ -23,3 +23,8 @@ Site Wayle
 ## Formule mise en avant (pages Services)
 - Dans un groupe « Formules et tarifs », une formule peut avoir `"featured": true` (et `"badge"`, par défaut « Recommandée ») : carte surélevée, cadre accentué et pastille. Sans ce champ nulle part dans le groupe (pages enregistrées avant l'option), « Sérénité » est mise en avant dans un groupe de formules mensuelles (`starred()` dans `functions/_shared/svc.js`).
 - Coins : rayons du thème × 1,4 (cartes) / × 1,3 (images), plus `corner-shape: squircle` dans les navigateurs qui le gèrent (Chrome, Edge ; pas encore Safari ni Firefox). Bloc CSS « formules : Sérénité mise en avant… » dans `page-template.tpl` et les pages HTML.
+
+## Sous-menu « Offres » (en-tête)
+- Panneau en trois colonnes (Artistes, Entreprises, Commerces) sous « Offres » : survol, clavier (Tab, Entrée, Échap) et bouton chevron. Caché sous 900 px, comme le reste du menu. Balisage dans le `<nav>` de `page-template.tpl` et des pages HTML ; styles dans le bloc « sous-menu « Offres » ».
+- Chaque offre pointe vers sa carte (`/commerces#serenite`…) : champ `id` de la formule dans `svc-*.json` (admin → Formules et tarifs). Si tu renommes une offre, mets à jour le sous-menu.
+- `site.js` (`menus()`) garde le sous-menu quand Admin → Menus réécrit l'en-tête : il remplace le lien qui pointe vers `/offre`.

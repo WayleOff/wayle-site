@@ -21,7 +21,7 @@
    "items": [
     {
      "kind": "",
-     "id": "",
+     "id": "decouverte",
      "title": "Découverte",
      "text": "Nous venons chez vous filmer ce qui compte pour votre commerce : vos nouveautés, vos produits, votre équipe, l’ambiance de votre restaurant ou de votre boutique, et tout ce que vous souhaitez mettre en avant.",
      "img": "",
@@ -123,7 +123,7 @@
    "items": [
     {
      "kind": "",
-     "id": "",
+     "id": "legerete",
      "title": "Légèreté",
      "text": "Pour rester présent sans y penser.",
      "img": "",
@@ -147,7 +147,7 @@
     },
     {
      "kind": "",
-     "id": "",
+     "id": "serenite",
      "title": "Sérénité",
      "text": "Le bon rythme pour installer votre image.",
      "img": "",
@@ -172,7 +172,7 @@
     },
     {
      "kind": "",
-     "id": "",
+     "id": "vision-360",
      "title": "Vision 360",
      "text": "Une présence complète, publication comprise.",
      "img": "",
