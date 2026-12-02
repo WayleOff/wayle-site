@@ -37,7 +37,7 @@ function photos(x, n, ctx, base) {
     + `<figcaption${lf(ctx, `${base}.photosCap`)}>${t(x.photosCap || "Exemples de photos")}</figcaption><div class="vph-d">`
     + P.map((p, i) => `<button type="button" aria-label="Photo ${i + 1} sur ${P.length}"${i === 0 ? ' aria-current="true"' : ""}></button>`).join("") + `</div></figure>`;
 }
-function article(x, ctx, n) {
+function article(x, ctx, n, feat) {
   const B = "items." + n;
   if (x.kind === "custom") {
     return `<article class="custom"><div><h3${lf(ctx, B + ".title")}>${t(x.title)}</h3>${x.text ? `<p${lf(ctx, B + ".text")}>${rich(x.text)}</p>` : ""}</div><div class="custom-cta">${x.price ? `<div class="price">${t(x.price)}</div>` : ""}${btn(x.b1l, x.b1u)}${btn(x.b2l, x.b2u, true)}</div></article>`;
@@ -45,16 +45,26 @@ function article(x, ctx, n) {
   const v = vid(x.v), src = imgSrc(x), p = pos(x.pos), ph = photos(x, ctx.vph, ctx, B);
   if (ph) ctx.vph++;
   const id = slug(x.id);
-  const attrs = (v ? ' class="has-video"' : "") + (id ? ` id="${id}"` : "") + (v ? ` data-src="${esc(v)}" data-poster="${esc(poster(x.vp))}" data-title="${t(x.vt)}" data-sub="${t(x.vs)}"` : "");
+  const cls = [v ? "has-video" : "", feat ? "feat" : ""].filter(Boolean).join(" ");
+  const attrs = (cls ? ` class="${cls}"` : "") + (id ? ` id="${id}"` : "") + (v ? ` data-src="${esc(v)}" data-poster="${esc(poster(x.vp))}" data-title="${t(x.vt)}" data-sub="${t(x.vs)}"` : "");
   const play = v ? (ph ? `<button class="play-ex" type="button">${PLAY14}<span>${t(x.play || "Voir un exemple")}</span></button>` : `<button type="button" class="play-ex">${PLAY16}${t(x.play || "Voir un exemple")}</button>`) : "";
-  return `<article${attrs}>${src ? `<div class="o-ph" aria-hidden="true"><img src="${esc(src)}" width="${dim(x.w, "900")}" height="${dim(x.h, "900")}" alt="" loading="lazy" decoding="async"${p ? ` style="object-position:${p}"` : ""}${lim(ctx, B)}></div>` : ""}<h3${lf(ctx, B + ".title")}>${t(x.title)}</h3>${x.text ? `<p${lf(ctx, B + ".text")}>${rich(x.text)}</p>` : ""}${price(x, ctx, B)}${lines(x.lines)}${x.after ? `<p style="margin-top:1rem"${lf(ctx, B + ".after")}>${rich(x.after)}</p>` : ""}${ph}${play}</article>`;
+  return `<article${attrs}>${feat ? `<span class="o-badge">${t(x.badge || "Recommandée")}</span>` : ""}${src ? `<div class="o-ph" aria-hidden="true"><img src="${esc(src)}" width="${dim(x.w, "900")}" height="${dim(x.h, "900")}" alt="" loading="lazy" decoding="async"${p ? ` style="object-position:${p}"` : ""}${lim(ctx, B)}></div>` : ""}<h3${lf(ctx, B + ".title")}>${t(x.title)}</h3>${x.text ? `<p${lf(ctx, B + ".text")}>${rich(x.text)}</p>` : ""}${price(x, ctx, B)}${lines(x.lines)}${x.after ? `<p style="margin-top:1rem"${lf(ctx, B + ".after")}>${rich(x.after)}</p>` : ""}${ph}${play}</article>`;
+}
+/* formule mise en avant : la case « featured » de la formule ; tant qu'aucune formule du groupe ne la définit
+   (pages enregistrées avant cette option), on met en avant « Sérénité » dans un groupe de formules mensuelles */
+function starred(b, items) {
+  const objs = items.filter((x) => x && typeof x === "object" && x.kind !== "custom");
+  if (objs.some((x) => "featured" in x)) return items.findIndex((x) => x && typeof x === "object" && x.kind !== "custom" && (x.featured === true || x.featured === "1"));
+  if (b.layout === "duo") return -1;
+  return items.findIndex((x) => x && typeof x === "object" && x.kind !== "custom" && /^s[ée]r[ée]nit[ée]$/i.test(String(x.title || "").trim()));
 }
 function offers(b, ctx) {
+  const items = (Array.isArray(b.items) ? b.items : []).slice(0, 8), star = starred(b, items);
   const perks = String(b.perks || "").split("\n").map((l) => l.trim()).filter(Boolean);
   return `
   <h2${b.sub ? ' class="sub-h"' : ""}${lf(ctx, "title")}>${t(b.title)}</h2>
   ${b.lead ? `<p class="lead"${lf(ctx, "lead")}>${rich(b.lead)}</p>` : ""}
-  <div class="offers${b.layout === "duo" ? " duo" : ""}">${(Array.isArray(b.items) ? b.items : []).slice(0, 8).map((x, n) => (x && typeof x === "object" ? article(x, ctx, n) : "")).join("")}</div>
+  <div class="offers${b.layout === "duo" ? " duo" : ""}">${items.map((x, n) => (x && typeof x === "object" ? article(x, ctx, n, n === star) : "")).join("")}</div>
   ${perks.length ? `<ul class="perks">${perks.map((l) => `<li>${rich(l).replace(/<(\/?)strong>/g, "<$1b>")}</li>`).join("")}</ul>` : ""}
   ${b.note ? `<p class="note"${lf(ctx, "note")}>${rich(b.note)}</p>` : ""}
 `;

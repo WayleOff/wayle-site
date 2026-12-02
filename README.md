@@ -19,3 +19,7 @@ Site Wayle
 - `/offre` : page par défaut rendue avec les blocs du site (`offreFallback` dans `functions/_shared/fixedpage.js`) ; remplaçable en publiant une page `offre` dans Admin → Pages. Aucun prix affiché.
 - Accueil : bloc « Offre phare » en tête de la section Offres (`feature()` dans `functions/_shared/home.js`), affiché par défaut ; masquable ou modifiable dans le bloc Offres de l'accueil (champs `featOff`, `featTitle`, `featText`, `featLabel`, `featUrl`).
 - Le bouton « Offres » du menu mène à `/offre` (modifiable dans Admin → Menus).
+
+## Formule mise en avant (pages Services)
+- Dans un groupe « Formules et tarifs », une formule peut avoir `"featured": true` (et `"badge"`, par défaut « Recommandée ») : carte surélevée, cadre accentué et pastille. Sans ce champ nulle part dans le groupe (pages enregistrées avant l'option), « Sérénité » est mise en avant dans un groupe de formules mensuelles (`starred()` dans `functions/_shared/svc.js`).
+- Coins : rayons du thème × 1,4 (cartes) / × 1,3 (images), plus `corner-shape: squircle` dans les navigateurs qui le gèrent (Chrome, Edge ; pas encore Safari ni Firefox). Bloc CSS « formules : Sérénité mise en avant… » dans `page-template.tpl` et les pages HTML.

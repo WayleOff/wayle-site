@@ -235,6 +235,19 @@ header{background:var(--bg)!important;-webkit-backdrop-filter:none!important;bac
 header::before,header::after{display:none!important}
 :root[data-theme="light"] header{box-shadow:0 8px 24px -10px rgba(31,20,51,.28)!important}
 :root[data-theme="light"] nav a:not(.cta):hover{background:var(--surface)}
+/* formules : Sérénité mise en avant + coins plus doux façon iOS (rayons proportionnels au thème, courbe continue « squircle » là où le navigateur la gère) */
+.offers article,form,.band,.conf-sum,dialog{border-radius:calc(var(--radius-card)*1.4)}
+.short,.about img,.blk-img img,.blk-vid{border-radius:calc(var(--radius-md)*1.3)}
+.refs img,.ref-ph,.ref-open,.pick span{border-radius:calc(var(--radius-img)*1.3)}
+@supports (corner-shape:squircle){.offers article,form,.band,.conf-sum,dialog,.short,.about img,.blk-img img,.blk-vid,.refs img,.ref-ph,.ref-open,.pick span{corner-shape:squircle}}
+.offers>article{position:relative}
+.offers>article.feat:nth-child(n){z-index:1;border:1.5px solid var(--accent);background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 20%,var(--surface)),var(--surface) 62%);box-shadow:0 36px 70px -28px color-mix(in srgb,var(--accent) 70%,transparent),0 14px 32px -18px rgba(0,0,0,.5)}
+.o-badge{display:inline-block;margin:0 0 .9rem;padding:.3rem .8rem;border-radius:var(--radius-pill);background:var(--btn);color:var(--btn-ink);font:700 .7rem/1.3 var(--font-body);letter-spacing:.08em;text-transform:uppercase}
+@media (min-width:901px){
+.offers:not(.duo):has(>article.feat){padding:1.5rem 0 .5rem}
+.offers>article.feat{margin-block:-1.5rem -.5rem;padding-block:calc(1.75rem + 1.5rem) calc(1.75rem + .5rem)}
+.offers>article.feat .o-badge{position:absolute;top:.8rem;left:1.75rem;margin:0}
+}
 /* video to site gradient */
 .cover::after{background:linear-gradient(to bottom,rgba(20,8,40,.5),transparent 22%),linear-gradient(to top,#2C1560 0%,rgba(110,50,180,.6) 18%,rgba(106,43,208,.26) 34%,transparent 54%)}
 .bridge{position:relative;z-index:-1;height:26vh;margin-bottom:-26vh;pointer-events:none;background:linear-gradient(to bottom,#2C1560,rgba(44,21,96,.55) 45%,rgba(44,21,96,0))}
