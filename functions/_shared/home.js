@@ -31,7 +31,7 @@ function bandStyle(bg) {
   if (!HEX.test(String(bg || ""))) return null;
   const L = lumin(bg), light = (1.05) / (L + 0.05) >= (L + 0.05) / (lumin("#1D1A17") + 0.05); // texte clair si plus contrasté
   const vars = light
-    ? "--ink:#FBF6EE;--mid:rgba(251,246,238,.86);--muted:rgba(251,246,238,.82);--line:rgba(251,246,238,.32);--surface:rgba(255,255,255,.14);--surface-raised:rgba(255,255,255,.18);--bg:rgba(0,0,0,.2);--btn:#FBF6EE;--orange:#FBF6EE;--violet:#FBF6EE;"
+    ? "--ink:#FFFFFF;--mid:rgba(255,255,255,.96);--muted:rgba(255,255,255,.92);--line:rgba(255,255,255,.4);--surface:rgba(0,0,0,.2);--surface-raised:rgba(0,0,0,.26);--bg:rgba(0,0,0,.2);--btn:#FFFFFF;--orange:#FFFFFF;--violet:#FFFFFF;"
     : "--ink:#1D1A17;--mid:#3B3732;--muted:#55504A;--line:rgba(29,26,23,.28);--surface:rgba(255,255,255,.5);--surface-raised:rgba(255,255,255,.7);--bg:rgba(255,255,255,.72);--btn:#1D1A17;--orange:#1D1A17;--violet:#1D1A17;";
   return { sec: `background:${bg};box-shadow:0 0 0 100vmax ${bg};clip-path:inset(0 -100vmax);--btn-ink:${light ? bg : "#FBF6EE"}`, div: `${vars}color:var(--ink)` };
 }

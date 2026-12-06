@@ -271,6 +271,18 @@ header nav .mega a.mg-h{padding:.2rem 0;color:var(--ink);font:700 1.1rem var(--f
 @media (min-width:901px) and (max-width:1060px){header nav .has-sub>a[href="/offre"]{display:inline-block}}
 @media (prefers-reduced-motion:reduce){.mega,.sub-t svg{transition:none}}
 .offers article[id]{scroll-margin-top:7rem}
+/* accessibilité : contrastes et zones de clic (audit du 6 déc.) */
+html ::placeholder{color:var(--mid);opacity:1}
+html form .fine,html form label.chk span{color:var(--ink)}
+html .vit-ph figcaption{color:#fff;opacity:1;background:rgba(20,10,40,.72)}
+html .o-badge{font-size:.75rem}
+html .vph-d{top:0}
+html .vph-d button{width:1.75rem;height:2.75rem}
+html .vph-a{width:2.75rem;height:2.75rem;margin-top:-1.375rem}
+html .play-ex{min-height:2.75rem}
+html .stp button{width:2.75rem;height:2.75rem}
+html .cf-row input[type=checkbox]{width:1.5rem;height:1.5rem}
+html .faq summary{min-height:2.75rem;align-items:center}
 /* video to site gradient */
 .cover::after{background:linear-gradient(to bottom,rgba(20,8,40,.5),transparent 22%),linear-gradient(to top,#2C1560 0%,rgba(110,50,180,.6) 18%,rgba(106,43,208,.26) 34%,transparent 54%)}
 .bridge{position:relative;z-index:-1;height:26vh;margin-bottom:-26vh;pointer-events:none;background:linear-gradient(to bottom,#2C1560,rgba(44,21,96,.55) 45%,rgba(44,21,96,0))}
