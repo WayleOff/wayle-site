@@ -28,3 +28,7 @@ Site Wayle
 - Panneau en trois colonnes (Artistes, Entreprises, Commerces) sous « Offres » : survol, clavier (Tab, Entrée, Échap) et bouton chevron. Caché sous 900 px, comme le reste du menu. Balisage dans le `<nav>` de `page-template.tpl` et des pages HTML ; styles dans le bloc « sous-menu « Offres » ».
 - Chaque offre pointe vers sa carte (`/commerces#serenite`…) : champ `id` de la formule dans `svc-*.json` (admin → Formules et tarifs). Si tu renommes une offre, mets à jour le sous-menu.
 - `site.js` (`menus()`) garde le sous-menu quand Admin → Menus réécrit l'en-tête : il remplace le lien qui pointe vers `/offre`.
+
+## Vidéos d'ouverture : versions mobiles
+Chaque `hero-xxx.mp4` a une version allégée `hero-xxx-m.mp4` (720p, ≈ 1 Mb/s, 4 à 5 Mo). Le lecteur de l'accueil l'utilise automatiquement sur écran étroit (≤ 820 px), téléphone en paysage, mode économiseur de données ou connexion 2G/3G. Pour une nouvelle vidéo d'ouverture nommée `hero-xxx.mp4`, créer sa version avec :
+`ffmpeg -i hero-xxx.mp4 -vf scale=-2:720 -c:v libx264 -preset veryfast -crf 27 -maxrate 1800k -bufsize 3600k -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart hero-xxx-m.mp4` (en vertical : `scale=720:-2`). Sans version `-m`, le fichier de la page sera introuvable sur mobile : toujours créer les deux.
